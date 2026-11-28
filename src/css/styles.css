@@ -863,7 +863,7 @@ html { scroll-behavior: smooth; }
 .footer-mail a:focus-visible, .footer-mail button:focus-visible { outline-offset: -5px; }
 @media (forced-colors: active) { .footer-mail { border-color: LinkText; } .footer-mail .footer-copy { border-left-color: LinkText; } }
 /* Small phones: a compact email pill; after copying, just the checkmark (screen readers still hear "Email address copied") */
-@media (max-width: 26rem) { .footer-mail .footer-email { padding: 0.4rem 0.75rem; font-size: 0.85rem; } .footer-mail .footer-email svg { display: none; } .footer-mail .footer-copy { padding: 0 0.7rem; } .footer-mail .footer-copy.is-copied .copy-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (max-width: 26rem) { .footer-mail .footer-email { padding: 0.4rem 0.75rem; font-size: 0.85rem; } .footer-mail .footer-copy { padding: 0 0.7rem; } .footer-mail .footer-copy.is-copied .copy-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 
 /* About: Email me (yellow) and Copy email share one larger split button */
 .about-mail { display: inline-flex; align-items: stretch; border: 2px solid var(--accent-line); border-radius: 999px; overflow: hidden; }
