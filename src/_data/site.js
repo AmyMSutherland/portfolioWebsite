@@ -10,7 +10,9 @@ export default {
   email: "amy@amysutherlandsart.com",
   // Add or remove links, e.g. { label: "Instagram", url: "https://instagram.com/yourname" }.
   // Leave the list empty to hide the section.
-  social: [],
+  social: [
+    { label: "LinkedIn", cta: "Connect on LinkedIn", url: "https://www.linkedin.com/in/amy-sutherland02/" },
+  ],
   nav: [
     { label: "Photography", url: "/photography/" },
     { label: "Design & new media", url: "/projects/" },
