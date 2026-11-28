@@ -1036,7 +1036,10 @@ html { -webkit-tap-highlight-color: transparent; scrollbar-gutter: stable; }
 /* LinkedIn button in "Say hello": same height and outline as the Email me / Copy email group beside it. */
 .about-actions .about-social { padding: 0.6rem 1.35rem; border: 2px solid var(--accent-line); }
 
-/* Email and LinkedIn buttons share one width: stacked, in a column as wide as the email button. */
-.footer-contact { display: grid; justify-content: center; justify-items: stretch; }
+/* Footer: email and copy are icon-only (one joined pill) with a round LinkedIn icon beside it. The Say hello buttons keep full size and equal width. */
 .footer-social, .about-social { justify-content: center; }
 .about-actions { display: grid; justify-content: start; justify-items: stretch; }
+
+.site-footer .footer-email { padding: 0.4rem 1rem; }
+.footer-social { width: 3rem; height: 3rem; min-height: 0; padding: 0; }
+.footer-contact { gap: 0.75rem; }
