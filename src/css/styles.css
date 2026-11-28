@@ -1035,3 +1035,8 @@ html { -webkit-tap-highlight-color: transparent; scrollbar-gutter: stable; }
 
 /* LinkedIn button in "Say hello": same height and outline as the Email me / Copy email group beside it. */
 .about-actions .about-social { padding: 0.6rem 1.35rem; border: 2px solid var(--accent-line); }
+
+/* Email and LinkedIn buttons share one width: stacked, in a column as wide as the email button. */
+.footer-contact { display: grid; justify-content: center; justify-items: stretch; }
+.footer-social, .about-social { justify-content: center; }
+.about-actions { display: grid; justify-content: start; justify-items: stretch; }
