@@ -1028,7 +1028,7 @@ html { -webkit-tap-highlight-color: transparent; scrollbar-gutter: stable; }
 }
 
 /* Footer social button (LinkedIn): a yellow pill like the "Email me" button on the About page. */
-.footer-social { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.4rem 1.1rem; border-radius: 999px; background: var(--brand-yellow); color: var(--ink); font-weight: 700; text-decoration: none; }
+.footer-social { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.4rem 1.1rem; border: 2px solid var(--accent-line); border-radius: 999px; background: var(--brand-yellow); color: var(--ink); font-weight: 600; text-decoration: none; }
 .site-footer a.footer-social { color: var(--ink); }
 .footer-social:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
 @media (forced-colors: active) { .footer-social { border: 2px solid ButtonText; } }
