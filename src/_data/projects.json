@@ -46,7 +46,9 @@
     "summary": "A logo for Eric’s Miniatures, a site showing miniatures, terrain and model kits. A jagged orange tear runs through the lettering, and a single slit-pupil eye forms the I in “Eric’s.” It has a light-mode and a dark-mode version, which switch with the site’s theme. Designed in 2020 and still in use on the site.",
     "file": "projects/erics-miniatures-logo.png",
     "alt": "The Eric’s Miniatures logo shown twice. On white: the words Eric’s Miniatures in chunky lime-green capital letters, split by a jagged orange tear, with a black slit pupil standing in for the I in Eric’s. Below, on dark charcoal: the same logo, where the eye has a white surround so it stands out on the dark background.",
-    "link": "https://ericsminiatures.com/"
+    "link": "https://ericsminiatures.com/",
+    "favicon": "/favicons/erics-miniatures.png",
+    "faviconAlt": "The Eric’s Miniatures favicon: the letters EM in lime green with an orange tear running through them."
   },
   {
     "title": "My own logo",
@@ -54,7 +56,9 @@
     "summary": "The logo at the top of this website: an A in blue and an S in yellow, set beside my name. It has a second version with light lettering, so it stays readable when the site is in dark mode.",
     "file": "projects/as-logo.png",
     "alt": "The Amy Sutherland logo shown twice. On a cream background: a large blue A overlapping a yellow S, beside the name Amy Sutherland in black, with Sutherland in bold. Below, on a near-black background: the same logo with the name in off-white.",
-    "link": ""
+    "link": "",
+    "favicon": "/favicons/amy-sutherland.png",
+    "faviconAlt": "The favicon of this website: a blue A overlapping a yellow S."
   },
   {
     "title": "BlackJack",

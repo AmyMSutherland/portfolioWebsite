@@ -300,6 +300,7 @@ img { max-width: 100%; height: auto; display: block; }
   max-height: 80vh;
   margin-inline: auto;
 }
+.artwork-frame:has(+ .favicon-note) { padding-bottom: 0.5rem; }
 .artwork figcaption { margin-top: 1.25rem; }
 /* Photos can be swiped on touch screens: sideways swipes go to the script, up/down still scrolls. */
 .artwork-frame { --pad: clamp(0.5rem, 2vw, 1.5rem); position: relative; touch-action: pan-y pinch-zoom; overflow: hidden; }
@@ -315,6 +316,11 @@ img { max-width: 100%; height: auto; display: block; }
 .swipe-hint { display: none; margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted); }
 @media (pointer: coarse) { .swipe-hint { display: block; } }
 .artwork figcaption h1 { margin-bottom: 0.25rem; }
+/* A logo's favicon, with a short note beside it */
+/* A logo's favicon: the footer strip of the logo panel (same background, so it reads as part of it) */
+.favicon-note { display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin: 0; padding: 0 1rem 1.25rem; background: var(--surface); text-align: left; }
+.favicon-note img { flex: none; width: 4rem; height: 4rem; }
+.favicon-note span { font-size: 0.9rem; color: var(--muted); }
 
 .pager {
   margin-top: 2rem;

@@ -83,6 +83,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/robots.txt"); // points search engines to the sitemap
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
+  eleventyConfig.addPassthroughCopy("src/favicons"); // each logo's favicon, shown on its Design & new media page
   eleventyConfig.addPassthroughCopy("src/fonts"); // Open Sans, only the letters of the home page name (SIL Open Font License)
   eleventyConfig.addPassthroughCopy({
     "src/favicon.svg": "favicon.svg",
