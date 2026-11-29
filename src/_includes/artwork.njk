@@ -14,7 +14,7 @@
     </div>
     {%- if prev %}<link rel="prefetch" href="{{ baseUrl }}{{ prev.title | slugify }}/">{% endif %}
     {%- if next %}<link rel="prefetch" href="{{ baseUrl }}{{ next.title | slugify }}/">{% endif %}
-    {#- Optional: the logo's favicon (the tiny icon in a browser tab), right under the logo. Shown at 64px from a 2x image so it stays sharp. -#}
+    {#- Optional: the logo's favicon (the tiny icon in a browser tab), a strip at the foot of the logo panel. Shown at 64px from a 2x image so it stays sharp. -#}
     {%- if item.favicon %}
     <div class="favicon-note"><img src="{{ item.favicon }}" alt="{{ item.faviconAlt }}" width="64" height="64"><span>Its favicon, the tiny icon in a browser tab</span></div>
     {%- endif %}
