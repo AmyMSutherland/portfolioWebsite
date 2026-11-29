@@ -318,7 +318,7 @@ img { max-width: 100%; height: auto; display: block; }
 .artwork figcaption h1 { margin-bottom: 0.25rem; }
 /* A logo's favicon, with a short note beside it */
 /* A logo's favicon: the footer strip of the logo panel (same background, so it reads as part of it) */
-.favicon-note { display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin: 0; padding: 0 1rem 1.25rem; background: var(--surface); text-align: left; }
+.favicon-note { display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin: 0; padding: 0 1rem 1.25rem; background: var(--surface); text-align: left; touch-action: pan-y pinch-zoom; }
 .favicon-note img { flex: none; width: 4rem; height: 4rem; }
 .favicon-note span { font-size: 0.9rem; color: var(--muted); }
 
