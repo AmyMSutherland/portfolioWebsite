@@ -129,14 +129,20 @@
     if (!frame || frame.dataset.bound) return;
     frame.dataset.bound = "1";
     var startX = 0, startY = 0, dx = 0, tracking = false, horizontal = null, swiped = 0;
+    // The favicon strip under a logo is part of the same panel, so swiping on it works too.
+    var strip = document.querySelector(".favicon-note");
+    function onTouch(type, fn, opts) {
+      frame.addEventListener(type, fn, opts);
+      if (strip) strip.addEventListener(type, fn, opts);
+    }
 
-    frame.addEventListener("touchstart", function (ev) {
+    onTouch("touchstart", function (ev) {
       if (busy || ev.touches.length !== 1 || zoomed()) { tracking = false; return; }
       tracking = true; horizontal = null; dx = 0;
       startX = ev.touches[0].clientX; startY = ev.touches[0].clientY;
     }, { passive: true });
 
-    frame.addEventListener("touchmove", function (ev) {
+    onTouch("touchmove", function (ev) {
       if (!tracking) return;
       var x = ev.touches[0].clientX - startX, y = ev.touches[0].clientY - startY;
       if (horizontal === null && (Math.abs(x) > 8 || Math.abs(y) > 8)) horizontal = Math.abs(x) > Math.abs(y);
@@ -147,7 +153,7 @@
       move(blocked ? dx * 0.25 : dx, false);
     }, { passive: true });
 
-    frame.addEventListener("touchend", function () {
+    onTouch("touchend", function () {
       if (!tracking) return;
       tracking = false;
       if (!horizontal) return;
@@ -158,7 +164,7 @@
       else if (dx >= threshold) go(e.prev, 1);
       else move(0, true);
     });
-    frame.addEventListener("touchcancel", function () { tracking = false; move(0, true); });
+    onTouch("touchcancel", function () { tracking = false; move(0, true); });
 
     frame.addEventListener("click", function (ev) {
       if (Date.now() - swiped < 400 || zoomed()) { ev.preventDefault(); return; }
