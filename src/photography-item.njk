@@ -8,7 +8,7 @@ pagination:
 permalink: "/photography/{{ item.title | slugify }}/"
 eleventyComputed:
   title: "{{ item.title | safe }}"
-  description: "{{ item.alt | safe }}"
+  description: "{{ (item.seoDescription or item.alt) | safe }}"
 ---
 {% set items = photography %}{% set baseUrl = "/photography/" %}{% set sectionName = "Photography" %}
 {% include "artwork.njk" %}

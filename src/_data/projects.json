@@ -1,6 +1,7 @@
 [
   {
     "title": "PetChecker",
+    "seoDescription": "A UX case study for a pet food and health app: interviews, persona, wireframes, prototypes and two rounds of usability testing in Figma and Maze.",
     "category": "UX case study",
     "summary": "A pet food and health app for busy pet owners who don’t have time to research what’s best for their pet. As the UX designer for the Google UX Design Certificate, I took it from interviews and a persona through wireframes, prototypes and two rounds of usability testing in Figma and Maze.",
     "file": "projects/petchecker.jpg",
@@ -34,6 +35,7 @@
   },
   {
     "title": "Windham Parks & Recreation",
+    "seoDescription": "A logo for Windham Parks & Recreation in Maine: four circles of biking, canoeing, fishing and ice skating, with the tagline “Find It Here.”",
     "category": "Logo design",
     "summary": "A logo for the Windham Parks & Recreation department in Windham, Maine: four circles showing biking, canoeing, fishing and ice skating, wrapped in an oval with the tagline “Find It Here.” It was on the department’s website by 2016 and stayed there until 2025, when it was replaced by a new logo.",
     "file": "projects/windham-parks-rec-logo.png",
@@ -42,6 +44,7 @@
   },
   {
     "title": "Eric’s Miniatures",
+    "seoDescription": "A logo for Eric’s Miniatures: chunky green lettering split by a jagged orange tear, with a slit-pupil eye as the I. Light and dark versions.",
     "category": "Logo design",
     "summary": "A logo for Eric’s Miniatures, a site showing miniatures, terrain and model kits. A jagged orange tear runs through the lettering, and a single slit-pupil eye forms the I in “Eric’s.” It has a light-mode and a dark-mode version, which switch with the site’s theme. Designed in 2020 and still in use on the site.",
     "file": "projects/erics-miniatures-logo.png",
@@ -52,6 +55,7 @@
   },
   {
     "title": "My own logo",
+    "seoDescription": "The logo at the top of this website: a blue A and a yellow S beside my name, with a light-lettered version for dark mode.",
     "category": "Logo design",
     "summary": "The logo at the top of this website: an A in blue and an S in yellow, set beside my name. It has a second version with light lettering, so it stays readable when the site is in dark mode.",
     "file": "projects/as-logo.png",
@@ -62,6 +66,7 @@
   },
   {
     "title": "BlackJack",
+    "seoDescription": "My first JavaScript project: a blackjack game built for a 2016 college class. Deal, hit or stand against a dealer who draws to 17, in your browser.",
     "category": "JavaScript game",
     "summary": "My introduction to JavaScript: a blackjack game I built for a college class in 2016 to learn how the language works. Deal, hit or stand against a dealer who draws to 17, right here in your browser. Best played on a desktop or laptop; it doesn’t fit phone screens yet. The playing card art isn’t mine; it came with the class.",
     "file": "projects/blackjack.jpg",

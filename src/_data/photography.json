@@ -9,6 +9,7 @@
   {
     "file": "photography/marry-me.jpg",
     "title": "Marry me",
+    "seoDescription": "A proposal in a white gazebo: two people laughing, hands held, beneath giant gold MARRY ME balloons and scattered rose petals.",
     "alt": "Two people holding hands and laughing in a white gazebo beneath giant gold balloon letters spelling MARRY ME, with red rose petals scattered across the floor and a winter field behind them. One wears a dark green velvet dress; the other wears a tan coat and green bow tie.",
     "caption": "The moment right after the question: hands held, both of them laughing beneath the gold balloons.",
     "year": 2026
@@ -22,6 +23,7 @@
   {
     "file": "photography/light-columns.jpg",
     "title": "Light columns",
+    "seoDescription": "A night photograph where a 1/6-second exposure stretched lights into glowing golden columns. Award winner, 2017 Juried Student Art Exhibition.",
     "alt": "Night photo where lights have streaked vertically into tall glowing golden columns of different heights against a black sky, each topped with a bright wavy line of light, with blurred gold reflections along the bottom.",
     "caption": "Taken at the University of Maine while experimenting with exposure: a 1/6-second shutter let the lights stretch into glowing columns. It received an award at the 2017 Juried Student Art Exhibition in Lord Hall Gallery.",
     "year": 2014
@@ -29,6 +31,7 @@
   {
     "file": "photography/cookie.jpg",
     "title": "Cookie",
+    "seoDescription": "Black-and-white portrait of my cat, Cookie, with only the glowing green eyes left in color.",
     "alt": "Black-and-white close-up of a grey and white cat with small folded ears peeking in from the lower left corner, its eyes the only color in the photo: a vivid glowing green. The background is a soft grey blur.",
     "caption": "My cat, Cookie. I turned the photo black and white and kept only those green eyes in color.",
     "year": 2014
@@ -54,6 +57,7 @@
   {
     "file": "photography/faith.jpg",
     "title": "Faith",
+    "seoDescription": "Black-and-white photo of Faith, a black dog in a winter coat, lying in the snow with her ball and snow dusting her nose.",
     "alt": "Black-and-white photo of Faith, a black dog in a buckled winter coat, lying in the snow with a ball between her front paws and snow dusting her nose, looking straight at the camera, with a snowy forest softly blurred behind her.",
     "caption": "Faith, dusted in snow. Nothing gets between her and her ball."
   },
