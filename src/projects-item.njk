@@ -5,10 +5,10 @@ pagination:
   size: 1
   alias: item
   addAllPagesToCollections: true
-permalink: "/projects/{{ item.title | slugify }}/"
+permalink: "/design-and-new-media/{{ item.title | slugify }}/"
 eleventyComputed:
   title: "{{ item.title | safe }}"
   description: "{{ item.summary | safe }}"
 ---
-{% set items = projects %}{% set baseUrl = "/projects/" %}{% set sectionName = "Design & new media" %}
+{% set items = projects %}{% set baseUrl = "/design-and-new-media/" %}{% set sectionName = "Design & new media" %}
 {% include "artwork.njk" %}

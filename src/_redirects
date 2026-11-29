@@ -8,9 +8,13 @@
 /photography/sample-photo-six/     /photography/  301
 /photography/sample-photo-seven/   /photography/  301
 /photography/sample-photo-eight/   /photography/  301
-/art/                              /projects/     301
-/art/sample-artwork-one/           /projects/     301
-/art/sample-artwork-two/           /projects/     301
+/art/                              /design-and-new-media/     301
+/art/sample-artwork-one/           /design-and-new-media/     301
+/art/sample-artwork-two/           /design-and-new-media/     301
 # The About page is now My story. Keeps old links and search results working.
 /about/                            /my-story/     301
 /about                             /my-story/     301
+# Design & new media moved from /projects/. Keeps old links and search results working.
+/projects/                         /design-and-new-media/     301
+/projects                          /design-and-new-media/     301
+/projects/*                        /design-and-new-media/:splat   301
