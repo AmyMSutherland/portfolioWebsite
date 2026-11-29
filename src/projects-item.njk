@@ -8,7 +8,7 @@ pagination:
 permalink: "/design-and-new-media/{{ item.title | slugify }}/"
 eleventyComputed:
   title: "{{ item.title | safe }}"
-  description: "{{ item.summary | safe }}"
+  description: "{{ (item.seoDescription or item.summary) | safe }}"
 ---
 {% set items = projects %}{% set baseUrl = "/design-and-new-media/" %}{% set sectionName = "Design & new media" %}
 {% include "artwork.njk" %}
