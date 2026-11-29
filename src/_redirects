@@ -11,3 +11,6 @@
 /art/                              /projects/     301
 /art/sample-artwork-one/           /projects/     301
 /art/sample-artwork-two/           /projects/     301
+# The About page is now My story. Keeps old links and search results working.
+/about/                            /my-story/     301
+/about                             /my-story/     301

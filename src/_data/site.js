@@ -16,6 +16,6 @@ export default {
   nav: [
     { label: "Photography", url: "/photography/" },
     { label: "Design & new media", url: "/projects/" },
-    { label: "My story", url: "/about/" },
+    { label: "My story", url: "/my-story/" },
   ],
 };
