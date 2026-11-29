@@ -38,6 +38,9 @@
 
   <nav class="pager" aria-label="{{ sectionName }}">
     <ul>
+      {#- Previous / Next at the bottom, for thumbs that can't reach the arrows on the photo (shown on phones and touch screens only). -#}
+      {%- if prev %}<li class="pager-prev"><a class="pager-btn pager-btn-step" href="{{ baseUrl }}{{ prev.title | slugify }}/" aria-label="Previous: {{ prev.title }}"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Previous</a></li>{% endif %}
+      {%- if next %}<li class="pager-next"><a class="pager-btn pager-btn-step" href="{{ baseUrl }}{{ next.title | slugify }}/" aria-label="Next: {{ next.title }}">Next<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a></li>{% endif %}
       <li class="pager-all"><a class="pager-btn pager-btn-all" href="{{ baseUrl }}"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>All {{ sectionName | lower }} <span class="pager-count">({{ pagination.pageNumber + 1 }} of {{ items.length }})</span></a></li>
     </ul>
   </nav>

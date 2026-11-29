@@ -491,6 +491,15 @@ img { max-width: 100%; height: auto; display: block; }
 /* Bottom of photo pages: just the All button, centered (previous/next are the arrows on the photo). */
 .pager ul { display: flex; justify-content: center; }
 .pager-btn-all { width: auto; }
+/* Phones and touch screens: Previous and Next side by side near the thumb, "All" underneath. */
+.pager-prev, .pager-next { display: none; }
+@media (max-width: 40rem), (pointer: coarse) {
+  .pager ul { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "prev next" "all all"; gap: 0.75rem; }
+  .pager-prev { display: block; grid-area: prev; }
+  .pager-next { display: block; grid-area: next; }
+  .pager-btn-step { width: 100%; justify-content: space-between; min-height: 3.25rem; }
+  .pager-btn-all { width: 100%; justify-content: center; }
+}
 
 /* ==========================================================================
    Home page: three big tiles, each with a preview of what's inside

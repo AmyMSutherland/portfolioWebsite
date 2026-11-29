@@ -186,6 +186,14 @@
     frame.addEventListener("mouseleave", function () { frame.classList.remove("go-prev", "go-next"); });
   }
 
+  // The Previous / Next buttons at the bottom of the page slide between pieces too.
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest(".pager-btn-step");
+    if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    go(a, a.closest(".pager-prev") ? 1 : -1);
+  });
+
   document.addEventListener("keydown", function (ev) {
     if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
     var t = ev.target;
