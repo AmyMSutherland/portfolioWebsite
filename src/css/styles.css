@@ -174,7 +174,7 @@ img { max-width: 100%; height: auto; display: block; }
   font-weight: 600;
   border-bottom: 0.2rem solid transparent;
 }
-.nav-list a:hover { border-bottom-color: var(--border); }
+.nav-list a:hover { border-bottom-color: var(--muted); }
 .nav-list a[aria-current] { border-bottom-color: var(--accent-line); }
 /* Phones and small tablets: logo and light/dark switch share the top row, menu goes underneath. */
 @media (max-width: 44rem) {
@@ -200,7 +200,7 @@ img { max-width: 100%; height: auto; display: block; }
   cursor: pointer;
 }
 .theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { border-color: var(--accent-line); }
+.theme-toggle:hover { border-color: var(--accent-line); background: #e9e4d6; }
 .theme-knob {
   position: absolute;
   top: 0.25rem; bottom: 0.25rem; left: 0.25rem;
@@ -217,7 +217,7 @@ img { max-width: 100%; height: auto; display: block; }
 .theme-toggle[aria-pressed="true"] .theme-moon { color: #fff; }
 /* Dark mode: no ring around the switch, just a slightly lighter track. */
 .theme-toggle[aria-pressed="true"] { border-color: transparent; background: #2a2a2a; }
-.theme-toggle[aria-pressed="true"]:hover { border-color: transparent; background: #333; }
+.theme-toggle[aria-pressed="true"]:hover { border-color: transparent; background: #3a3a3a; }
 @media (forced-colors: active) {
   .theme-toggle { border-color: ButtonText; }
   .theme-knob { background: Highlight; forced-color-adjust: none; }
@@ -364,11 +364,12 @@ img { max-width: 100%; height: auto; display: block; }
 .pager ul { align-items: stretch; }
 .pager-all { align-self: center; }
 
-.pager-btn:hover { border-color: var(--accent-line); color: var(--text); }
+/* Every button turns the logo's deep blue on hover, with white text (about 6.5:1). */
+.pager-btn:hover { background: var(--brand-blue-deep); border-color: var(--accent-line); color: #fff; }
 
 /* The middle button is the main one: solid yellow */
 .pager-btn-all { gap: 0.5rem; background: var(--brand-yellow); border-color: var(--brand-yellow); color: var(--ink); }
-.pager-btn-all:hover { background: var(--bg); border-color: var(--brand-yellow); color: var(--text); }
+.pager-btn-all:hover { background: var(--brand-blue-deep); border-color: var(--brand-yellow); color: #fff; }
 .pager-count { font-weight: 400; }
 @media (forced-colors: active) { .pager-btn { border-color: LinkText; } }
 
@@ -425,11 +426,11 @@ img { max-width: 100%; height: auto; display: block; }
 .footer-mail { display: inline-flex; align-items: stretch; border: 2px solid var(--accent-line); border-radius: 999px; overflow: hidden; }
 .footer-email { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.4rem 1rem; color: var(--text); font-weight: 600; text-decoration: none; }
 .footer-email svg { flex: none; color: var(--accent-line); }
-.footer-email:hover { background: var(--brand-yellow); color: var(--ink); }
-.footer-email:hover svg { color: var(--ink); }
+.footer-email:hover { background: var(--brand-blue-deep); color: #fff; }
+.footer-email:hover svg { color: #fff; }
 /* Copy button: shows a checkmark and "Copied!" for a moment */
 .footer-copy { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 2.75rem; height: auto; min-height: 2.75rem; padding: 0 0.9rem 0 0.75rem; border: 0; border-left: 2px solid var(--accent-line); border-radius: 0; background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
-.footer-copy:hover { background: var(--brand-yellow); color: var(--ink); }
+.footer-copy:hover { background: var(--brand-blue-deep); color: #fff; }
 .footer-copy[hidden] { display: none; }
 .footer-copy .copy-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .footer-copy.is-copied .copy-label { position: static; width: auto; height: auto; clip: auto; }
@@ -444,7 +445,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* LinkedIn: round yellow icon button, the same height as the email pill */
 .footer-social { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border: 2px solid var(--accent-line); border-radius: 999px; background: var(--brand-yellow); color: var(--ink); text-decoration: none; }
 .site-footer a.footer-social { color: var(--ink); }
-.footer-social:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
+.site-footer a.footer-social:hover { background: var(--brand-blue-deep); color: #fff; }
 @media (forced-colors: active) { .footer-mail { border-color: LinkText; } .footer-copy { border-left-color: LinkText; } .footer-social { border-color: ButtonText; } }
 
 /* ==========================================================================
@@ -481,7 +482,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .frame-nav-prev { left: calc(var(--pad) + 0.75rem); }
 .frame-nav-next { right: calc(var(--pad) + 0.75rem); }
-.artwork-frame.go-prev .frame-nav-prev, .artwork-frame.go-next .frame-nav-next, .frame-nav:hover { opacity: 1; background: rgb(0 0 0 / 0.7); border-color: var(--brand-yellow); color: var(--brand-yellow); }
+.artwork-frame.go-prev .frame-nav-prev, .artwork-frame.go-next .frame-nav-next, .frame-nav:hover { opacity: 1; background: var(--brand-blue-deep); border-color: var(--brand-yellow); color: #fff; }
 .artwork-frame.go-prev .frame-nav-prev { transform: translateX(-0.2rem); }
 .artwork-frame.go-next .frame-nav-next { transform: translateX(0.2rem); }
 .artwork-frame.go-prev, .artwork-frame.go-next { cursor: pointer; }
@@ -572,7 +573,7 @@ main:has(.home) { padding-top: 1.75rem; }
 .about-facts b { display: block; }
 .about-facts .small { color: var(--muted); font-size: 0.95rem; }
 .about-email { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: 999px; background: var(--brand-yellow); color: var(--ink); font-weight: 700; text-decoration: none; }
-.about-email:hover { color: var(--ink); text-decoration: underline; }
+.about-email:hover { background: var(--brand-blue-deep); color: #fff; text-decoration: underline; }
 @media (forced-colors: active) { .about-email { border: 2px solid ButtonText; } }
 
 /* About: the address in full, with Email me and Copy email side by side */
@@ -580,7 +581,7 @@ main:has(.home) { padding-top: 1.75rem; }
 .about-actions { display: grid; justify-content: start; justify-items: stretch; gap: 0.75rem; }  /* Email me group and LinkedIn share one width, stacked */
 .about-actions .about-email { margin: 0; }
 .about-copy { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: 999px; border: 2px solid var(--accent-line); background: transparent; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
-.about-copy:hover { background: var(--surface); }
+.about-copy:hover { background: var(--brand-blue-deep); color: #fff; }
 .about-copy[hidden] { display: none; }
 .about-copy .i-check { display: none; }
 .about-copy.is-copied { border-color: #2e7d32; }
@@ -632,7 +633,7 @@ html { scroll-behavior: smooth; }
 .about-mail { display: inline-flex; align-items: stretch; border: 2px solid var(--accent-line); border-radius: 999px; overflow: hidden; }
 .about-mail .about-email { border-radius: 0; padding: 0.6rem 1.35rem; }
 .about-mail .about-copy { border: 0; border-left: 2px solid var(--accent-line); border-radius: 0; padding: 0.6rem 1.35rem; }
-.about-mail .about-copy:hover { background: var(--surface); }
+.about-mail .about-copy:hover { background: var(--brand-blue-deep); color: #fff; }
 .about-mail .about-copy.is-copied, :root[data-theme="dark"] .about-mail .about-copy.is-copied { border-color: var(--accent-line); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .about-mail .about-copy.is-copied { border-color: var(--accent-line); } }
 .about-mail a:focus-visible, .about-mail button:focus-visible { outline-offset: -5px; }
@@ -748,7 +749,7 @@ html { scroll-behavior: smooth; }
 .case-jump-track.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
 .case-jump-track::-webkit-scrollbar { display: none; }
 .case-jump-track a { flex: none; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.95rem; box-sizing: border-box; border: 2px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--text); font-weight: 600; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
-.case-jump-track a:hover { border-color: var(--accent-line); }
+.case-jump-track a:hover { border-color: var(--accent-line); background: var(--brand-blue-deep); color: #fff; }
 .case-jump-track a[aria-current="true"] { background: var(--brand-yellow); border-color: var(--brand-yellow); color: var(--ink); }
 .case-jump .case-jump-top { display: none; flex: none; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--brand-blue-deep); color: #fff; }
 .case-jump .case-jump-top:hover { background: var(--brand-blue); color: #fff; }
@@ -763,8 +764,9 @@ html { scroll-behavior: smooth; }
 .case-cta h2.logo-heading { margin-top: 0; }
 .case-cta p { max-width: 60ch; }
 .case-more { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.25rem; border: 2px solid var(--accent-line); border-radius: 999px; color: var(--text); font-weight: 700; text-decoration: none; }
-.case-more:hover { background: var(--bg); color: var(--text); }
-.case-study .about-email, .case-study .about-email:hover { color: var(--ink); }
+.case-more:hover, .case-study .case-more:hover { background: var(--brand-blue-deep); color: #fff; }
+.case-study .about-email { color: var(--ink); }
+.case-study .about-email:hover { color: #fff; }
 
 /* UX pass: nicer line breaks in headings and paragraphs, no accidental tap flash, steady scrollbar. */
 h1, h2, h3, .lead, figcaption p { text-wrap: balance; }
@@ -791,3 +793,18 @@ html { -webkit-tap-highlight-color: transparent; scrollbar-gutter: stable; }
 
 /* LinkedIn button in "Say hello": same height and outline as the Email me / Copy email group beside it. */
 .about-actions .about-social { padding: 0.6rem 1.35rem; border: 2px solid var(--accent-line); justify-content: center; }
+
+/* ==========================================================================
+   Button hover: every button changes color, kept readable (text 4.5:1 or better).
+   The same deep blue (the logo's A) with white text everywhere. A smooth fade.
+   ========================================================================== */
+.about-email, .about-copy, .pager-btn, .footer-social, .footer-email, .footer-copy,
+.case-more, .case-jump-track a, .case-jump .case-jump-top, .theme-toggle {
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+/* After copying, the check turns white on the blue hover so it stays visible. */
+:root .footer-copy.is-copied:hover .i-check, :root .about-copy.is-copied:hover .i-check { color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .about-email, .about-copy, .pager-btn, .footer-social, .footer-email, .footer-copy,
+  .case-more, .case-jump-track a, .case-jump .case-jump-top, .theme-toggle { transition: none; }
+}
