@@ -431,6 +431,9 @@ img { max-width: 100%; height: auto; display: block; }
 /* Copy button: shows a checkmark and "Copied!" for a moment */
 .footer-copy { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 2.75rem; height: auto; min-height: 2.75rem; padding: 0 0.9rem 0 0.75rem; border: 0; border-left: 2px solid var(--accent-line); border-radius: 0; background: transparent; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
 .footer-copy:hover { background: var(--brand-blue-deep); color: #fff; }
+/* The copy icon matches the email icon: blue in light mode, yellow in dark mode, white on hover. */
+.footer-copy svg { color: var(--accent-line); }
+.footer-copy:hover svg { color: #fff; }
 .footer-copy[hidden] { display: none; }
 .footer-copy .copy-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .footer-copy.is-copied .copy-label { position: static; width: auto; height: auto; clip: auto; }
