@@ -89,6 +89,7 @@ export default function (eleventyConfig) {
     "src/favicon.svg": "favicon.svg",
     "src/favicon.ico": "favicon.ico",
     "src/_redirects": "_redirects",
+    "src/_headers": "_headers", // keeps the pages.dev copies out of search results
     "src/apple-touch-icon.png": "apple-touch-icon.png",
     "src/logo.svg": "logo.svg",
     "src/logo-light-text.svg": "logo-light-text.svg",

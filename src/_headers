@@ -1,0 +1,8 @@
+# Cloudflare Pages response headers.
+# The site also answers at amysutherland.pages.dev (and preview copies under it).
+# Tell search engines not to index those copies, so only amysutherlandsart.com shows up.
+https://amysutherland.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.amysutherland.pages.dev/*
+  X-Robots-Tag: noindex
