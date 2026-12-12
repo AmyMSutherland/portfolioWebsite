@@ -25,14 +25,14 @@
   <meta property="og:image:alt" content="{{ shareAlt }}">
   <meta name="twitter:card" content="summary_large_image">
   {%- if page.url == "/" %}
-  {#- Tells search engines who this site belongs to (schema.org Person). -#}
+  {#- Tells search engines who this site belongs to (schema.org Person). Its image is the same name card as the link preview. -#}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "{{ site.name }}",
     "url": "{{ site.url }}/",
-    "image": "{{ site.url }}{% shareImage 'about/amy-gallery.jpg' %}",
+    "image": "{{ site.url }}{% shareImage shareFile %}",
     "jobTitle": "Photographer, artist and designer",
     "description": "{{ site.description }}",
     "email": "mailto:{{ site.email }}",
