@@ -33,14 +33,42 @@
         user-select: none;
     }
 
+    /* Each control is a real <button> (so keyboard and screen-reader users can use it)
+       wrapping the original button picture. */
     .startButton, .instructionButton, .hitButton, .standButton {
         position: absolute;
         display: block;
         width: 170px;
         height: 27px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
         box-shadow: 5px 5px 5px #0d4d1f;
         cursor: pointer;
     }
+    .startButton img, .instructionButton img, .hitButton img, .standButton img {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    /* Clear keyboard focus ring (the table is green, so a light ring shows well). */
+    button:focus-visible, a:focus-visible {
+        outline: 4px solid #fdcf66;
+        outline-offset: 3px;
+    }
+    #closeInstructions:focus-visible { outline-color: #1b1b1b; }
     .startButton:hover, .instructionButton:hover, .hitButton:hover, .standButton:hover {
         filter: brightness(1.15);
     }
@@ -61,6 +89,7 @@
         box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
         transition: left 0.25s ease;
     }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 
     #backLink {
         position: absolute;
@@ -140,28 +169,31 @@
 </style>
 </head>
 <body>
-<div id="table">
-    <img id="instructionButton" class="instructionButton" src="btn-instructions.jpg" alt="Instructions">
-    <img id="startButton" class="startButton" src="btn-play.jpg" alt="Play">
-    <img id="hitButton" class="hitButton" src="btn-hit.jpg" alt="Hit">
-    <img id="standButton" class="standButton" src="btn-stand.jpg" alt="Stand">
+<main id="table">
+    <h1 class="sr-only">BlackJack</h1>
+    <button type="button" id="instructionButton" class="instructionButton"><img src="btn-instructions.jpg" alt="Instructions"></button>
+    <button type="button" id="startButton" class="startButton"><img src="btn-play.jpg" alt="Play"></button>
+    <button type="button" id="hitButton" class="hitButton"><img src="btn-hit.jpg" alt="Hit"></button>
+    <button type="button" id="standButton" class="standButton"><img src="btn-stand.jpg" alt="Stand"></button>
 
     <a id="backLink" href="/design-and-new-media/blackjack/">&larr; Back to Amy Sutherland</a>
 
-    <div id="playerScore" class="score"></div>
-    <div id="dealerScore" class="score"></div>
+    <div id="playerScore" class="score" aria-hidden="true"></div>
+    <div id="dealerScore" class="score" aria-hidden="true"></div>
 
-    <div id="message"></div>
+    <!-- Read aloud by screen readers: the table message and each hand's cards and total. -->
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="hands" class="sr-only" role="status" aria-live="polite"></div>
 
-    <div id="instructions">
-        <h2>How to play</h2>
+    <div id="instructions" role="dialog" aria-labelledby="instructionsTitle">
+        <h2 id="instructionsTitle">How to play</h2>
         <p>Get as close to 21 as you can without going over. Number cards are worth their number, face cards (Jacks, Queens and Kings) are worth 10, and Aces are worth 11 or 1, whichever helps you more.</p>
         <p>Press <b>Play</b> to deal. <b>Hit</b> takes another card, <b>Stand</b> keeps what you have and lets the dealer play. Go over 21 and you bust.</p>
         <p>21 with your first two cards is a <b>BlackJack</b> and wins right away. The dealer keeps drawing until they reach 17 or more. If you tie with the dealer, the dealer wins.</p>
         <p>Press <b>Play</b> again to start a new hand. Good luck!</p>
-        <button id="closeInstructions">Got it</button>
+        <button type="button" id="closeInstructions">Got it</button>
     </div>
-</div>
+</main>
 
 <script>
     var CARD_WIDTH = 167;
@@ -275,6 +307,22 @@
     function updateScores() {
         document.getElementById("playerScore").textContent = thePlayer.hand.length ? thePlayer.score() : "";
         document.getElementById("dealerScore").textContent = theHouse.hand.length ? theHouse.visibleScore() : "";
+        announceHands();
+    }
+
+    // Plain-text version of the table for screen readers (hidden cards stay hidden).
+    function describeHand(who, player, total) {
+        var names = [];
+        for (var i = 0; i < player.hand.length; i++) {
+            names.push(player.hand[i].isFaceUp ? player.hand[i].value + " of " + player.hand[i].suit : "one card face down");
+        }
+        return who + ": " + names.join(", ") + ". Total " + total + ".";
+    }
+    function announceHands() {
+        if (!thePlayer || !theHouse || !thePlayer.hand.length) { return; }
+        document.getElementById("hands").textContent =
+            describeHand("Your hand", thePlayer, thePlayer.score()) + " " +
+            describeHand("Dealer", theHouse, theHouse.visibleScore());
     }
 
     function showMessage(text, detail) {
@@ -288,8 +336,12 @@
     }
 
     function setButtons() {
-        document.getElementById("hitButton").classList.toggle("disabled", !gameStarted);
-        document.getElementById("standButton").classList.toggle("disabled", !gameStarted);
+        var ids = ["hitButton", "standButton"];
+        for (var i = 0; i < ids.length; i++) {
+            var b = document.getElementById(ids[i]);
+            b.classList.toggle("disabled", !gameStarted);
+            b.setAttribute("aria-disabled", gameStarted ? "false" : "true");
+        }
     }
 
     function revealDealer() {
@@ -389,9 +441,13 @@
 
     function showInstructions() {
         document.getElementById("instructions").style.display = "block";
+        document.getElementById("closeInstructions").focus();
     }
     function hideInstructions() {
-        document.getElementById("instructions").style.display = "none";
+        var box = document.getElementById("instructions");
+        var wasOpen = box.style.display === "block";
+        box.style.display = "none";
+        if (wasOpen && box.contains(document.activeElement)) { document.getElementById("instructionButton").focus(); }
     }
 
     // Scale the 1280x1024 table to fit the window.
@@ -407,6 +463,7 @@
         document.getElementById("standButton").onclick = standButton;
         document.getElementById("closeInstructions").onclick = hideInstructions;
         window.addEventListener("resize", fitTable);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") { hideInstructions(); } });
         fitTable();
         setButtons();
         showMessage("Welcome to BlackJack!", "Press Play to deal, or Instructions to learn how.");
