@@ -24,6 +24,21 @@
   <meta property="og:image" content="{{ site.url }}{% shareImage shareFile %}">
   <meta property="og:image:alt" content="{{ shareAlt }}">
   <meta name="twitter:card" content="summary_large_image">
+  {%- if page.url != "/404.html" %}
+  {#- Suggests a thumbnail for Google results (schema.org primaryImageOfPage). Google prefers pictures
+      without text or logos, so main pages name a plain photo or artwork (searchImageFile in their
+      front matter) instead of the share card. A photo's or project's own page uses its own image. -#}
+  {%- set searchFile = item.file if (item and item.file) else (searchImageFile or shareFile) %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": {{ fullTitle | dump | safe }},
+    "url": "{{ site.url }}{{ page.url }}",
+    "primaryImageOfPage": "{{ site.url }}{% shareImage searchFile %}"
+  }
+  </script>
+  {%- endif %}
   {%- if page.url == "/" %}
   {#- Tells search engines who this site belongs to (schema.org Person). Its image is the same name card as the link preview. -#}
   <script type="application/ld+json">
